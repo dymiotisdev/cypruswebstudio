@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyprus Web Studio | Websites That Grow Your Business</title>
+    <meta name="description" content="Cyprus Web Studio creates modern, high-performing websites for businesses that want to stand out online. Web design, SEO, e-commerce, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta name="theme-color" content="#3b82f6">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+                            400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+                            800: '#1e40af', 900: '#1e3a8a', 950: '#172554',
+                        },
+                        accent: {
+                            50: '#fdf4ff', 100: '#fae8ff', 200: '#f5d0fe', 300: '#f0abfc',
+                            400: '#e879f9', 500: '#d946ef', 600: '#c026d3', 700: '#a21caf',
+                            800: '#86198f', 900: '#701a75', 950: '#4a044e',
+                        },
+                        dark: {
+                            50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1',
+                            400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155',
+                            800: '#1e293b', 900: '#0f172a', 950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 2s infinite',
+                        'float-slow': 'float 8s ease-in-out 1s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'gradient-y': 'gradient-y 15s ease infinite',
+                        'gradient-xy': 'gradient-xy 15s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'gradient-y': {
+                            '0%, 50%, 100%': { 'background-size': '400% 400%', 'background-position': 'center top' },
+                            '25%': { 'background-size': '200% 200%', 'background-position': 'center center' },
+                            '75%': { 'background-size': '200% 200%', 'background-position': 'center bottom' }
+                        },
+                        'gradient-x': {
+                            '0%, 50%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '25%': { 'background-size': '200% 200%', 'background-position': 'right center' }
+                        },
+                        'gradient-xy': {
+                            '0%, 50%, 100%': { 'background-size': '400% 400%', 'background-position': 'left center' },
+                            '25%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                            '75%': { 'background-size': '200% 200%', 'background-position': 'center top' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #d946ef 50%, #f59e0b 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .mesh-gradient {
+            background: 
+                radial-gradient(at 40% 20%, hsla(250,100%,70%,0.3) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(300,100%,60%,0.2) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(220,100%,70%,0.3) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, hsla(280,100%,60%,0.2) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(250,100%,70%,0.3) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: gradient-xy 15s ease infinite;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .service-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); }
+        .service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); }
+        .service-icon { transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .portfolio-card { overflow: hidden; position: relative; }
+        .portfolio-card img { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .portfolio-card:hover img { transform: scale(1.05); }
+        .portfolio-card .portfolio-overlay { opacity: 0; transition: opacity 0.4s ease; }
+        .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+
+        .pricing-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .pricing-card:hover { transform: translateY(-4px); }
+        .pricing-card.popular { border: 2px solid #3b82f6; position: relative; }
+        .pricing-card.popular::before {
+            content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, #3b82f6, #d946ef); color: white;
+            padding: 4px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+        }
+
+        .faq-item { border-bottom: 1px solid #e2e8f0; }
+        .dark .faq-item { border-bottom-color: #1e293b; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease; }
+        .faq-item.active .faq-answer { max-height: 500px; }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+
+        .process-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, #3b82f6, #d946ef); transform: translateX(-50%); }
+        @media (max-width: 768px) { .process-line { left: 24px; } }
+
+        .testimonial-card { transition: all 0.4s ease; }
+        .testimonial-card:hover { transform: translateY(-4px); }
+
+        .counter-value { font-variant-numeric: tabular-nums; }
+
+        .before-after-container { position: relative; overflow: hidden; border-radius: 1rem; }
+        .before-after-slider { position: absolute; top: 0; left: 50%; width: 4px; height: 100%; background: white;
+            cursor: ew-resize; z-index: 10; box-shadow: 0 0 10px rgba(0,0,0,0.3); }
+        .before-after-slider::before {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 40px; height: 40px; background: white; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .before-after-slider::after {
+            content: '↔'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #3b82f6; font-size: 14px; font-weight: bold;
+        }
+
+        .floating-cta { animation: float 3s ease-in-out infinite; }
+
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(20px) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+        }
+        .dark .navbar-scrolled {
+            background: rgba(15, 23, 42, 0.9) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(30deg); transition: transform 0.6s;
+        }
+        .btn-shine:hover::after { transform: rotate(30deg) translate(100%, 0); }
+
+        .reveal { opacity: 0; transform: translateY(30px); }
+        .reveal.active { opacity: 1; transform: translateY(0); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .star-filled { color: #f59e0b; }
+
+        .form-input { transition: all 0.3s ease; }
+        .form-input:focus { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+
+
+
+        .mobile-menu { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); transform: translateX(100%); }
+        .mobile-menu.active { transform: translateX(0); }
+
+        .hamburger span { transition: all 0.3s ease; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        .theme-toggle-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: transparent; border: 1px solid #e2e8f0;
+            cursor: pointer; transition: all 0.3s ease;
+            color: #64748b;
+        }
+        .theme-toggle-btn:hover { background: #f1f5f9; color: #3b82f6; }
+        .dark .theme-toggle-btn { border-color: #334155; color: #94a3b8; }
+        .dark .theme-toggle-btn:hover { background: #1e293b; color: #fbbf24; }
+        .theme-toggle-btn .sun-icon { display: none; }
+        .theme-toggle-btn .moon-icon { display: block; }
+        .dark .theme-toggle-btn .sun-icon { display: block; }
+        .dark .theme-toggle-btn .moon-icon { display: none; }
+
+        .client-logo { filter: grayscale(100%); opacity: 0.5; transition: all 0.4s ease; }
+        .client-logo:hover { filter: grayscale(0%); opacity: 1; }
+
+        .step-number {
+            background: linear-gradient(135deg, #3b82f6, #d946ef);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #d946ef 100%);
+            background-size: 200% 200%; transition: all 0.4s ease;
+        }
+        .btn-gradient:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4); }
+
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .dark .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-dark-950 dark:text-slate-100 transition-colors duration-300">
+
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center gap-3 group">
+                    <img src="logo.png" alt="Cyprus Web Studio logo" class="w-10 h-10 rounded-xl object-contain transition-shadow shadow-lg group-hover:shadow-blue-500/30">
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-xl tracking-tight">Cyprus Web Studio</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 -mt-1">Digital Agency</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Services</a>
+                    <a href="#portfolio" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Portfolio</a>
+                    <a href="#process" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Process</a>
+                    <a href="#pricing" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Pricing</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">FAQ</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="darkModeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
+                        <i data-lucide="sun" class="sun-icon w-5 h-5"></i>
+                        <i data-lucide="moon" class="moon-icon w-5 h-5"></i>
+                    </button>
+                    <a href="#contact" class="hidden lg:inline-flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full text-sm font-semibold hover:scale-105 transition-transform whitespace-nowrap">
+                        Get Started
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobileMenuBtn" class="lg:hidden hamburger flex flex-col gap-1.5 p-2">
+                        <span class="w-6 h-0.5 bg-current block"></span>
+                        <span class="w-6 h-0.5 bg-current block"></span>
+                        <span class="w-4 h-0.5 bg-current block"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-white dark:bg-dark-950 lg:hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#services" class="text-2xl font-display font-semibold mobile-link">Services</a>
+            <a href="#portfolio" class="text-2xl font-display font-semibold mobile-link">Portfolio</a>
+            <a href="#process" class="text-2xl font-display font-semibold mobile-link">Process</a>
+            <a href="#pricing" class="text-2xl font-display font-semibold mobile-link">Pricing</a>
+            <a href="#faq" class="text-2xl font-display font-semibold mobile-link">FAQ</a>
+            <a href="#contact" class="mt-4 px-6 py-2.5 btn-gradient text-white rounded-full text-base font-semibold mobile-link whitespace-nowrap">Get Started</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+        <div class="absolute inset-0 mesh-gradient opacity-30 dark:opacity-20"></div>
+        <div class="absolute inset-0 grid-pattern"></div>
+        <div class="absolute top-20 left-10 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl animate-float-delayed"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-pink-400/10 rounded-full blur-3xl animate-float-slow"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 mb-6 reveal">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-sm font-medium text-blue-700 dark:text-blue-300">Now accepting new projects in Cyprus</span>
+                    </div>
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6 reveal">
+                        Websites That<br><span class="gradient-text">Grow Your Business</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto lg:mx-0 reveal">
+                        Cyprus Web Studio creates modern, high-performing websites for businesses that want to stand out online and convert visitors into customers.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start reveal">
+                        <a href="#contact" class="btn-gradient inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 text-white rounded-full font-semibold text-sm sm:text-base md:text-lg hover:scale-105 transition-transform whitespace-nowrap">
+                            Book a Free Consultation
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#portfolio" class="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white dark:bg-dark-800 text-slate-900 dark:text-white border border-slate-200 dark:border-dark-700 rounded-full font-semibold text-sm sm:text-base md:text-lg hover:bg-slate-50 dark:hover:bg-dark-700 transition-colors whitespace-nowrap">
+                            View Our Work
+                            <i data-lucide="external-link" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-6 mt-10 justify-center lg:justify-start reveal">
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-green-500"></i> Secure & Reliable
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="zap" class="w-5 h-5 text-yellow-500"></i> Lightning Fast
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="heart" class="w-5 h-5 text-red-500"></i> Loved by Clients
+                        </div>
+                    </div>
+                </div>
+                <div class="relative hidden lg:block">
+                    <div class="relative animate-float">
+                        <div class="relative bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-3 shadow-2xl transform rotate-[-2deg]">
+                            <div class="bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden aspect-video">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Website Dashboard" class="w-full h-full object-cover">
+                            </div>
+                            <div class="mt-2 flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-8 -right-4 w-32 animate-float-delayed">
+                            <div class="bg-slate-900 rounded-[2rem] p-2 shadow-2xl">
+                                <div class="bg-white dark:bg-slate-800 rounded-[1.5rem] overflow-hidden aspect-[9/19]">
+                                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&q=80" alt="Mobile Website" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -left-8 glass-card rounded-xl p-4 shadow-lg animate-float-slow">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-5 h-5 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Conversion Rate</p>
+                                    <p class="text-lg font-bold text-slate-900 dark:text-white">+147%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-1/2 -right-12 glass-card rounded-xl p-4 shadow-lg animate-float">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                    <i data-lucide="search" class="w-5 h-5 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">SEO Score</p>
+                                    <p class="text-lg font-bold text-slate-900 dark:text-white">98/100</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-slate-400"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="absolute inset-0 mesh-gradient opacity-20 dark:opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-4">Our Services</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">Everything You Need to<br><span class="gradient-text">Succeed Online</span></h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">From stunning designs to powerful functionality, we deliver complete digital solutions tailored to your business goals.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card glass-card rounded-2xl p-8 reveal">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/25">
+                        <i data-lucide="palette" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Web Design</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">Beautiful, custom-designed websites that capture your brand essence and engage your audience from the first click.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold text-sm hover:gap-3 transition-all whitespace-nowrap">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-8 reveal">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 shadow-lg shadow-purple-500/25">
+                        <i data-lucide="code-2" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Web Development</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">Clean, efficient code that powers fast, secure, and scalable websites built with modern technologies.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 font-semibold text-sm hover:gap-3 transition-all whitespace-nowrap">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-8 reveal">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-6 shadow-lg shadow-green-500/25">
+                        <i data-lucide="search" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">SEO Optimization</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">Data-driven SEO strategies that improve your search rankings and drive organic traffic to your business.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-green-600 dark:text-green-400 font-semibold text-sm hover:gap-3 transition-all whitespace-nowrap">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-8 reveal">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mb-6 shadow-lg shadow-orange-500/25">
+                        <i data-lucide="shopping-cart" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">E-Commerce Stores</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">High-converting online stores with seamless checkout, inventory management, and payment integration.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-orange-600 dark:text-orange-400 font-semibold text-sm hover:gap-3 transition-all whitespace-nowrap">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-8 reveal">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center mb-6 shadow-lg shadow-red-500/25">
+                        <i data-lucide="wrench" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Website Maintenance</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">Keep your website secure, updated, and performing at its best with our comprehensive maintenance plans.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-red-600 dark:text-red-400 font-semibold text-sm hover:gap-3 transition-all whitespace-nowrap">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+                <div class="service-card glass-card rounded-2xl p-8 reveal">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center mb-6 shadow-lg shadow-pink-500/25">
+                        <i data-lucide="layout" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Landing Pages</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">Conversion-focused landing pages designed to turn visitors into leads and customers for your campaigns.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-pink-600 dark:text-pink-400 font-semibold text-sm hover:gap-3 transition-all whitespace-nowrap">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-semibold mb-4">Demo Portfolio</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">Demo Websites That <span class="gradient-text">Showcase Our Skills</span></h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Explore the demo websites we’ve built to demonstrate our web development capabilities and design expertise.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="portfolio-card rounded-2xl overflow-hidden group reveal">
+                    <div class="relative aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Restaurant Website" class="w-full h-full object-cover">
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6">
+                            <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-2">Restaurant</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Taste of Cyprus</h3>
+                            <p class="text-sm text-slate-300 mb-4">Demo restaurant website showcasing modern design with online reservations and menu features.</p>
+                            <div class="flex items-center gap-2 text-white text-sm font-semibold">View Project <i data-lucide="arrow-up-right" class="w-4 h-4"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card rounded-2xl overflow-hidden group reveal">
+                    <div class="relative aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80" alt="Gym Website" class="w-full h-full object-cover">
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6">
+                            <span class="text-xs font-semibold text-purple-400 uppercase tracking-wider mb-2">Fitness</span>
+                            <h3 class="text-xl font-bold text-white mb-2">FitLife CY</h3>
+                            <p class="text-sm text-slate-300 mb-4">Demo fitness center website demonstrating dynamic layouts with class schedules and membership features.</p>
+                            <div class="flex items-center gap-2 text-white text-sm font-semibold">View Project <i data-lucide="arrow-up-right" class="w-4 h-4"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card rounded-2xl overflow-hidden group reveal">
+                    <div class="relative aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Real Estate Website" class="w-full h-full object-cover">
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6">
+                            <span class="text-xs font-semibold text-green-400 uppercase tracking-wider mb-2">Real Estate</span>
+                            <h3 class="text-xl font-bold text-white mb-2">MedProperties</h3>
+                            <p class="text-sm text-slate-300 mb-4">Demo real estate platform showcasing property listings and interactive features.</p>
+                            <div class="flex items-center gap-2 text-white text-sm font-semibold">View Project <i data-lucide="arrow-up-right" class="w-4 h-4"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card rounded-2xl overflow-hidden group reveal">
+                    <div class="relative aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Law Firm Website" class="w-full h-full object-cover">
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6">
+                            <span class="text-xs font-semibold text-orange-400 uppercase tracking-wider mb-2">Legal</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Andreas & Co. Law</h3>
+                            <p class="text-sm text-slate-300 mb-4">Demo law firm website demonstrating professional design with consultation booking functionality.</p>
+                            <div class="flex items-center gap-2 text-white text-sm font-semibold">View Project <i data-lucide="arrow-up-right" class="w-4 h-4"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card rounded-2xl overflow-hidden group reveal">
+                    <div class="relative aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&q=80" alt="Startup Landing Page" class="w-full h-full object-cover">
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6">
+                            <span class="text-xs font-semibold text-pink-400 uppercase tracking-wider mb-2">Startup</span>
+                            <h3 class="text-xl font-bold text-white mb-2">TechStart CY</h3>
+                            <p class="text-sm text-slate-300 mb-4">Demo startup landing page showcasing high-converting design with modern UI elements.</p>
+                            <div class="flex items-center gap-2 text-white text-sm font-semibold">View Project <i data-lucide="arrow-up-right" class="w-4 h-4"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card rounded-2xl overflow-hidden group reveal">
+                    <div class="relative aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80" alt="E-commerce Website" class="w-full h-full object-cover">
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6">
+                            <span class="text-xs font-semibold text-yellow-400 uppercase tracking-wider mb-2">E-Commerce</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Cyprus Market</h3>
+                            <p class="text-sm text-slate-300 mb-4">Demo e-commerce store demonstrating full shopping cart and checkout functionality.</p>
+                            <div class="flex items-center gap-2 text-white text-sm font-semibold">View Project <i data-lucide="arrow-up-right" class="w-4 h-4"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12 reveal">
+                <a href="#contact" class="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border-2 border-slate-200 dark:border-dark-700 rounded-full font-semibold text-sm sm:text-base hover:bg-slate-100 dark:hover:bg-dark-800 transition-colors whitespace-nowrap">Discuss Your Project <i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </section>
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-24 relative">
+        <div class="absolute inset-0 mesh-gradient opacity-20 dark:opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm font-semibold mb-4">Why Choose Us</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-6">Built for Results,<br><span class="gradient-text">Designed for Growth</span></h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">We combine creative excellence with strategic thinking to deliver websites that don't just look good—they perform.</p>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-dark-800 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0"><i data-lucide="message-circle" class="w-5 h-5 text-blue-600"></i></div>
+                            <div><h4 class="font-semibold text-slate-900 dark:text-white mb-1">Fast Communication</h4><p class="text-sm text-slate-500 dark:text-slate-400">Response within 24 hours guaranteed</p></div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-dark-800 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center flex-shrink-0"><i data-lucide="smartphone" class="w-5 h-5 text-purple-600"></i></div>
+                            <div><h4 class="font-semibold text-slate-900 dark:text-white mb-1">Mobile-First Design</h4><p class="text-sm text-slate-500 dark:text-slate-400">Optimized for every device</p></div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-dark-800 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0"><i data-lucide="search" class="w-5 h-5 text-green-600"></i></div>
+                            <div><h4 class="font-semibold text-slate-900 dark:text-white mb-1">SEO-Friendly</h4><p class="text-sm text-slate-500 dark:text-slate-400">Built to rank on Google</p></div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-dark-800 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center flex-shrink-0"><i data-lucide="sparkles" class="w-5 h-5 text-orange-600"></i></div>
+                            <div><h4 class="font-semibold text-slate-900 dark:text-white mb-1">Modern UI/UX</h4><p class="text-sm text-slate-500 dark:text-slate-400">Stunning user experiences</p></div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-dark-800 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0"><i data-lucide="zap" class="w-5 h-5 text-red-600"></i></div>
+                            <div><h4 class="font-semibold text-slate-900 dark:text-white mb-1">Fast Loading</h4><p class="text-sm text-slate-500 dark:text-slate-400">Under 2 seconds load time</p></div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-dark-800 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center flex-shrink-0"><i data-lucide="headphones" class="w-5 h-5 text-pink-600"></i></div>
+                            <div><h4 class="font-semibold text-slate-900 dark:text-white mb-1">Ongoing Support</h4><p class="text-sm text-slate-500 dark:text-slate-400">We're here after launch</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="Team working" class="w-full aspect-[4/3] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-purple-600/20"></div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 glass-card rounded-xl p-4 shadow-xl">
+                        <div class="flex items-center gap-2">
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-blue-500 border-2 border-white dark:border-dark-900"></div>
+                                <div class="w-8 h-8 rounded-full bg-purple-500 border-2 border-white dark:border-dark-900"></div>
+                                <div class="w-8 h-8 rounded-full bg-pink-500 border-2 border-white dark:border-dark-900"></div>
+                            </div>
+                            <div><p class="text-sm font-bold text-slate-900 dark:text-white">20+ Happy Clients</p><p class="text-xs text-slate-500 dark:text-slate-400">Across Cyprus</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-semibold mb-4">Our Process</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">How We <span class="gradient-text">Bring Ideas to Life</span></h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">A proven 5-step process that ensures every project is delivered on time, on budget, and beyond expectations.</p>
+            </div>
+            <div class="relative">
+                <div class="process-line hidden md:block"></div>
+                <div class="space-y-12 md:space-y-0">
+                    <div class="relative md:flex items-center gap-8 reveal">
+                        <div class="md:w-1/2 md:text-right md:pr-12 mb-4 md:mb-0">
+                            <div class="glass-card rounded-2xl p-6 inline-block text-left md:text-right">
+                                <span class="step-number text-4xl font-display font-bold">01</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-2">Discovery Call</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">We start with a free consultation to understand your business, goals, and vision for your new website.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 items-center justify-center shadow-lg z-10 flex-shrink-0"><i data-lucide="phone" class="w-5 h-5 text-white"></i></div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                    <div class="relative md:flex items-center gap-8 reveal">
+                        <div class="md:w-1/2 md:pr-12"></div>
+                        <div class="hidden md:flex w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 items-center justify-center shadow-lg z-10 flex-shrink-0"><i data-lucide="pen-tool" class="w-5 h-5 text-white"></i></div>
+                        <div class="md:w-1/2 md:pl-12 mb-4 md:mb-0">
+                            <div class="glass-card rounded-2xl p-6">
+                                <span class="step-number text-4xl font-display font-bold">02</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-2">Design</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">We create wireframes and high-fidelity mockups that bring your vision to life with pixel-perfect precision.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative md:flex items-center gap-8 reveal">
+                        <div class="md:w-1/2 md:text-right md:pr-12 mb-4 md:mb-0">
+                            <div class="glass-card rounded-2xl p-6 inline-block text-left md:text-right">
+                                <span class="step-number text-4xl font-display font-bold">03</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-2">Development</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">Our developers build your site with clean code, ensuring it's fast, secure, and fully responsive.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-red-600 items-center justify-center shadow-lg z-10 flex-shrink-0"><i data-lucide="code-2" class="w-5 h-5 text-white"></i></div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                    <div class="relative md:flex items-center gap-8 reveal">
+                        <div class="md:w-1/2 md:pr-12"></div>
+                        <div class="hidden md:flex w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-orange-600 items-center justify-center shadow-lg z-10 flex-shrink-0"><i data-lucide="rocket" class="w-5 h-5 text-white"></i></div>
+                        <div class="md:w-1/2 md:pl-12 mb-4 md:mb-0">
+                            <div class="glass-card rounded-2xl p-6">
+                                <span class="step-number text-4xl font-display font-bold">04</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-2">Launch</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">We handle deployment, domain setup, and go-live support to ensure a smooth, stress-free launch.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative md:flex items-center gap-8 reveal">
+                        <div class="md:w-1/2 md:text-right md:pr-12 mb-4 md:mb-0">
+                            <div class="glass-card rounded-2xl p-6 inline-block text-left md:text-right">
+                                <span class="step-number text-4xl font-display font-bold">05</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-2">Support</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">Ongoing maintenance, updates, and optimization to keep your website performing at its peak.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-yellow-600 items-center justify-center shadow-lg z-10 flex-shrink-0"><i data-lucide="headphones" class="w-5 h-5 text-white"></i></div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-4">Pricing</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">Transparent <span class="gradient-text">Pricing Plans</span></h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Choose the plan that fits your business needs. No hidden fees, no surprises.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="pricing-card glass-card rounded-2xl p-8 reveal">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Starter</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Perfect for small businesses</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900 dark:text-white">€999</span>
+                        <span class="text-slate-500 dark:text-slate-400"> one-time</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> 1-3 Page Website</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Mobile Responsive</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Basic SEO Setup</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Contact Form</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> 1 Week Delivery</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-400"><i data-lucide="x" class="w-5 h-5 text-slate-300 flex-shrink-0"></i> E-Commerce</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-400"><i data-lucide="x" class="w-5 h-5 text-slate-300 flex-shrink-0"></i> Custom Animations</li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center py-2.5 sm:py-3 px-4 sm:px-6 border-2 border-slate-200 dark:border-dark-700 rounded-full font-semibold text-sm sm:text-base hover:bg-slate-100 dark:hover:bg-dark-800 transition-colors whitespace-nowrap">Get Started</a>
+                </div>
+                <div class="pricing-card popular glass-card rounded-2xl p-8 reveal">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Business</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Best for growing businesses</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900 dark:text-white">€2,499</span>
+                        <span class="text-slate-500 dark:text-slate-400"> one-time</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Up to 10 Pages</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Advanced SEO</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Blog System</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Google Analytics</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Custom Animations</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> 2-3 Week Delivery</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-400"><i data-lucide="x" class="w-5 h-5 text-slate-300 flex-shrink-0"></i> E-Commerce</li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center py-2.5 sm:py-3 px-4 sm:px-6 btn-gradient text-white rounded-full font-semibold text-sm sm:text-base hover:scale-105 transition-transform whitespace-nowrap">Get Started</a>
+                </div>
+                <div class="pricing-card glass-card rounded-2xl p-8 reveal">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Premium</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">For established enterprises</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900 dark:text-white">€4,999+</span>
+                        <span class="text-slate-500 dark:text-slate-400"> one-time</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Unlimited Pages</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> E-Commerce Store</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Custom Integrations</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Priority Support</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> Advanced Analytics</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> 1 Month Free Maintenance</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400"><i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0"></i> 4-6 Week Delivery</li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center py-2.5 sm:py-3 px-4 sm:px-6 border-2 border-slate-200 dark:border-dark-700 rounded-full font-semibold text-sm sm:text-base hover:bg-slate-100 dark:hover:bg-dark-800 transition-colors whitespace-nowrap">Contact Us</a>
+                </div>
+            </div>
+            <div class="text-center mt-12 reveal">
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">All plans include free hosting for the first year. Maintenance plans available from €99/month.</p>
+                <a href="#contact" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold text-sm hover:gap-3 transition-all whitespace-nowrap">Need a custom quote? Let's talk <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 relative">
+        <div class="absolute inset-0 mesh-gradient opacity-20 dark:opacity-10"></div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-semibold mb-4">FAQ</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked <span class="gradient-text">Questions</span></h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400">Everything you need to know about working with us.</p>
+            </div>
+            <div class="space-y-0 reveal">
+                <div class="faq-item py-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-slate-900 dark:text-white pr-8">How much does a website cost?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600 dark:text-slate-400 pt-4 pb-2">Our pricing starts at €999 for a Starter package. The final cost depends on the complexity, number of pages, features, and integrations you need. We provide detailed quotes after our free discovery call so there are no surprises.</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-slate-900 dark:text-white pr-8">How long does it take to build a website?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600 dark:text-slate-400 pt-4 pb-2">Most projects are completed within 2-4 weeks. Simple landing pages can be ready in 1 week, while complex e-commerce sites may take 4-6 weeks. We always provide a clear timeline during our initial consultation.</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-slate-900 dark:text-white pr-8">Do you offer SEO services?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600 dark:text-slate-400 pt-4 pb-2">Yes! Every website we build includes basic SEO optimization as standard. For businesses looking to dominate search rankings, we offer advanced SEO packages including keyword research, content strategy, link building, and monthly reporting.</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-slate-900 dark:text-white pr-8">What about hosting and domain?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600 dark:text-slate-400 pt-4 pb-2">We include free hosting for the first year with every website package. We can also help you purchase and configure your domain name. After the first year, hosting is available from €99/year. We use premium, fast, and secure hosting infrastructure.</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-slate-900 dark:text-white pr-8">Do you provide ongoing support?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600 dark:text-slate-400 pt-4 pb-2">Absolutely! We offer monthly maintenance plans starting at €99/month that include security updates, performance monitoring, content updates, backups, and priority support. We believe a website is a living asset that needs care after launch.</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-slate-900 dark:text-white pr-8">Do you work with businesses outside Cyprus?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600 dark:text-slate-400 pt-4 pb-2">While we specialize in serving businesses in Cyprus, we happily work with clients worldwide. Our remote workflow and communication tools ensure seamless collaboration regardless of your location.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="absolute inset-0 mesh-gradient opacity-20 dark:opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-4">Contact</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-6">Let's Build Something<br><span class="gradient-text">Amazing Together</span></h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">Ready to take your business to the next level? Fill out the form and we'll get back to you within 24 hours.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center"><i data-lucide="mail" class="w-6 h-6 text-blue-600"></i></div>
+                            <div><p class="text-sm text-slate-500 dark:text-slate-400">Email us</p><p class="font-semibold text-slate-900 dark:text-white">hello@cypruswebstudio.com</p></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center"><i data-lucide="phone" class="w-6 h-6 text-green-600"></i></div>
+                            <div><p class="text-sm text-slate-500 dark:text-slate-400">Call us</p><p class="font-semibold text-slate-900 dark:text-white">+357 99 123 456</p></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center"><i data-lucide="map-pin" class="w-6 h-6 text-purple-600"></i></div>
+                            <div><p class="text-sm text-slate-500 dark:text-slate-400">Visit us</p><p class="font-semibold text-slate-900 dark:text-white">Nicosia, Cyprus</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div data-fs-success class="hidden mb-4 p-4 bg-green-100 dark:bg-green-900/30 border border-green-200 dark:border-green-800 rounded-xl">
+                        <p class="text-green-800 font-medium">Your message has been sent successfully. We will contact you soon.</p>
+                    </div>
+                    <div data-fs-error class="hidden mb-4 p-4 bg-red-100 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-xl">
+                        <p class="text-red-800 dark:text-red-100 font-medium">There was an error sending your message. Please try again later.</p>
+                    </div>
+                    <form id="contactForm" class="glass-card rounded-2xl p-8 space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">First Name</label>
+                                <input name="firstName" type="text" class="form-input w-full px-4 py-3 rounded-xl bg-white dark:bg-dark-800 border border-slate-200 dark:border-dark-700 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400" placeholder="John" data-fs-field required>
+                                <span data-fs-error="firstName" class="text-red-600 dark:text-red-400 text-sm mt-1"></span>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Last Name</label>
+                                <input name="lastName" type="text" class="form-input w-full px-4 py-3 rounded-xl bg-white dark:bg-dark-800 border border-slate-200 dark:border-dark-700 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400" placeholder="Doe" data-fs-field required>
+                                <span data-fs-error="lastName" class="text-red-600 dark:text-red-400 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Email</label>
+                            <input name="email" type="email" class="form-input w-full px-4 py-3 rounded-xl bg-white dark:bg-dark-800 border border-slate-200 dark:border-dark-700 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400" placeholder="john@company.com" data-fs-field required>
+                            <span data-fs-error="email" class="text-red-600 dark:text-red-400 text-sm mt-1"></span>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Phone</label>
+                            <input name="phone" type="tel" class="form-input w-full px-4 py-3 rounded-xl bg-white dark:bg-dark-800 border border-slate-200 dark:border-dark-700 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400" placeholder="+357 99 123 456" data-fs-field required>
+                            <span data-fs-error="phone" class="text-red-600 dark:text-red-400 text-sm mt-1"></span>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Message</label>
+                            <textarea name="message" rows="4" class="form-input w-full px-4 py-3 rounded-xl bg-white dark:bg-dark-800 border border-slate-200 dark:border-dark-700 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 resize-none" placeholder="Tell us about your project..." data-fs-field required></textarea>
+                            <span data-fs-error="message" class="text-red-600 dark:text-red-400 text-sm mt-1"></span>
+                        </div>
+                        <button type="submit" data-fs-submit-btn class="btn-gradient w-full py-3 sm:py-4 text-white rounded-full font-semibold text-sm sm:text-base md:text-lg hover:scale-105 transition-transform whitespace-nowrap">Send Message <i data-lucide="send" class="w-5 h-5 inline ml-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section id="cta" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600"></div>
+        <div class="absolute inset-0 grid-pattern opacity-20"></div>
+        <div class="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">Ready to Build Your<br>Online Presence?</h2>
+            <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">Join 20+ businesses in Cyprus that trust Cyprus Web Studio to grow their digital presence. Your success story starts here.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="btn-shine inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white text-blue-600 rounded-full font-semibold text-sm sm:text-base md:text-lg hover:scale-105 transition-transform whitespace-nowrap">Get Started Today <i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+                <a href="tel:+35799123456" class="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border-2 border-white/30 text-white rounded-full font-semibold text-sm sm:text-base md:text-lg hover:bg-white/10 transition-colors whitespace-nowrap"><i data-lucide="phone" class="w-5 h-5"></i> Call Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-slate-900 dark:bg-dark-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between gap-12 mb-12">
+                <div>
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <img src="logo.png" alt="Cyprus Web Studio logo" class="w-10 h-10 rounded-xl object-contain">
+                        <div class="flex flex-col"><span class="font-display font-bold text-xl">Cyprus Web Studio</span><span class="text-xs text-slate-400 -mt-1">Digital Agency</span></div>
+                    </a>
+                    <p class="text-slate-400 text-sm mb-6">Creating modern, high-performing websites for businesses that want to stand out online.</p>
+                    <div class="flex gap-4">
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-blue-600 transition-colors text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99h-2.54V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99C18.34 21.13 22 16.99 22 12z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-pink-600 transition-colors text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3h10zm-5 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm4.5-.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#portfolio" class="text-slate-400 hover:text-white transition-colors text-sm">Portfolio</a></li>
+                        <li><a href="#process" class="text-slate-400 hover:text-white transition-colors text-sm">Our Process</a></li>
+                        <li><a href="#pricing" class="text-slate-400 hover:text-white transition-colors text-sm">Pricing</a></li>
+                        <li><a href="#faq" class="text-slate-400 hover:text-white transition-colors text-sm">FAQ</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-white transition-colors text-sm">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-400 text-sm"><i data-lucide="mail" class="w-4 h-4"></i> hello@cypruswebstudio.com</li>
+                        <li class="flex items-center gap-3 text-slate-400 text-sm"><i data-lucide="phone" class="w-4 h-4"></i> +357 99 123 456</li>
+                        <li class="flex items-center gap-3 text-slate-400 text-sm"><i data-lucide="map-pin" class="w-4 h-4"></i> Nicosia, Cyprus</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">&copy; 2024 Cyprus Web Studio. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors text-sm">Privacy Policy</a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating CTA Button (Mobile) -->
+    <a href="#contact" class="fixed bottom-6 right-6 z-40 lg:hidden floating-cta">
+        <div class="w-14 h-14 rounded-full btn-gradient flex items-center justify-center shadow-lg shadow-blue-500/40">
+            <i data-lucide="message-circle" class="w-6 h-6 text-white"></i>
+        </div>
+    </a>
+
+
+    <!-- Formspree Script -->
+    <script>
+        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+        formspree('initForm', { formElement: '#contactForm', formId: 'xwvyzzev' });
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+
+        // Check system preference
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.classList.add('dark');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Reveal animations
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter-value');
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+
+                    const updateCounter = () => {
+                        current += step;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    };
+
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // FAQ toggle
+        function toggleFaq(element) {
+            const allFaqs = document.querySelectorAll('.faq-item');
+            const isActive = element.classList.contains('active');
+
+            allFaqs.forEach(faq => faq.classList.remove('active'));
+
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // GSAP ScrollTrigger animations
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Parallax effect for hero shapes
+            gsap.to('.animate-float', {
+                y: -100,
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+        }
+    </script>
+</body>
+</html>
